@@ -463,6 +463,23 @@ def export(
 
 
 @app.command()
+def mcp(
+    workspace: Annotated[
+        Path, typer.Option("--workspace", "-C", help="Authorized repository root.")
+    ] = Path("."),
+    allow_write: Annotated[
+        bool,
+        typer.Option("--allow-write", help="Enable explicit checkpoint_save MCP tool."),
+    ] = False,
+    db: Annotated[Path | None, typer.Option("--db", help="Explicit SQLite database path.")] = None,
+) -> None:
+    """Run the local stdio MCP server (read-only by default)."""
+    from agentcheckpoint.mcp_server import run_stdio_server
+
+    run_stdio_server(workspace=workspace, allow_write=allow_write, db_override=db)
+
+
+@app.command()
 def demo(
     json_output: Annotated[bool, typer.Option("--json", help="Emit JSON metrics.")] = False,
 ) -> None:
