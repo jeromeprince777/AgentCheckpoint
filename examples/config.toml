@@ -1,0 +1,24 @@
+# Example `.agentcheckpoint/config.toml` verification profile
+
+[storage]
+mode = "user_data"
+max_checkpoints_per_repo = 200
+
+[context]
+default_max_chars = 12000
+
+[verification]
+timeout_seconds = 120
+max_output_bytes = 32768
+
+[[verification.commands]]
+name = "unit-tests"
+argv = ["uv", "run", "pytest"]
+
+[[verification.commands]]
+name = "lint"
+argv = ["uv", "run", "ruff", "check", "."]
+
+[[verification.commands]]
+name = "type-check"
+argv = ["uv", "run", "pyright"]
