@@ -87,18 +87,17 @@ def resolve_repo_root(workspace: Path) -> Path:
 
 def _compute_repo_id(
     *,
-    repo_root: Path,
+    common_dir: Path,
     root_commits: list[str],
     remote_url: str | None,
 ) -> str:
     if root_commits:
-        seed = "|".join(sorted(root_commits))
-        if remote_url:
-            seed = f"{seed}|{remote_url}"
+        roots = "|".join(sorted(root_commits))
+        seed = f"{roots}|{remote_url}" if remote_url else f"{roots}|{common_dir.as_posix()}"
     elif remote_url:
         seed = f"unborn|{remote_url}"
     else:
-        seed = f"local|{repo_root.as_posix()}"
+        seed = f"local|{common_dir.as_posix()}"
     digest = hashlib.sha256(seed.encode("utf-8")).hexdigest()[:16]
     return f"repo_{digest}"
 
@@ -137,7 +136,7 @@ def inspect_repository(workspace: Path) -> GitStateSnapshot:
     )
 
     repo_id = _compute_repo_id(
-        repo_root=repo_root,
+        common_dir=common_dir,
         root_commits=root_commits,
         remote_url=remote_url,
     )
