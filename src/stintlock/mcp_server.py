@@ -1,4 +1,4 @@
-"""Local stdio MCP server for AgentCheckpoint (read-only by default)."""
+"""Local stdio MCP server for StintLock (read-only by default)."""
 
 from __future__ import annotations
 
@@ -8,14 +8,14 @@ from typing import Any
 
 from mcp.server.mcpserver import MCPServer
 
-from agentcheckpoint import __version__
-from agentcheckpoint.config import load_config, resolve_database_path
-from agentcheckpoint.context.builder import build_handoff_context
-from agentcheckpoint.core.checkpoint import capture_checkpoint
-from agentcheckpoint.core.drift import diff_checkpoints, verify_checkpoint_against_workspace
-from agentcheckpoint.git.inspector import inspect_repository, resolve_repo_root
-from agentcheckpoint.reporters.markdown import render_handoff_markdown
-from agentcheckpoint.storage.repository import CheckpointStore
+from stintlock import __version__
+from stintlock.config import load_config, resolve_database_path
+from stintlock.context.builder import build_handoff_context
+from stintlock.core.checkpoint import capture_checkpoint
+from stintlock.core.drift import diff_checkpoints, verify_checkpoint_against_workspace
+from stintlock.git.inspector import inspect_repository, resolve_repo_root
+from stintlock.reporters.markdown import render_handoff_markdown
+from stintlock.storage.repository import CheckpointStore
 
 _SAFE_ID_RE = re.compile(r"^[A-Za-z0-9_.-]{1,128}$")
 
@@ -73,7 +73,7 @@ def create_mcp_server(
     store = CheckpointStore(db_path)
 
     server = MCPServer(
-        name="agentcheckpoint",
+        name="stintlock",
         version=__version__,
         instructions=(
             "Local read-only checkpoint and handoff inspection server. "

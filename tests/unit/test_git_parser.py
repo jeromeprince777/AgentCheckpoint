@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from agentcheckpoint.git.parser import parse_porcelain_v2_z
+from stintlock.git.parser import parse_porcelain_v2_z
 
 
 def test_parse_porcelain_v2_z_handles_branch_renames_untracked_and_submodules() -> None:

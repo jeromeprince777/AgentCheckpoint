@@ -7,14 +7,14 @@ import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
-from agentcheckpoint.git.fingerprint import (
+from stintlock.git.fingerprint import (
     compute_staged_fingerprint,
     compute_unstaged_fingerprint,
     compute_working_tree_fingerprint,
     populate_file_fingerprints,
 )
-from agentcheckpoint.git.parser import parse_porcelain_v2_z
-from agentcheckpoint.models import GitStateSnapshot, RepositoryIdentity, utc_now
+from stintlock.git.parser import parse_porcelain_v2_z
+from stintlock.models import GitStateSnapshot, RepositoryIdentity, utc_now
 
 
 class GitInspectionError(RuntimeError):

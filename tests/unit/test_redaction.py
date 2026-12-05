@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from agentcheckpoint.context.redaction import REDACTED_PLACEHOLDER, redact_secrets
+from stintlock.context.redaction import REDACTED_PLACEHOLDER, redact_secrets
 
 
 def test_redact_secrets_covers_synthetic_credentials() -> None:

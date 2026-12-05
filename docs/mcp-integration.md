@@ -1,6 +1,6 @@
 # MCP Integration Guide
 
-AgentCheckpoint provides a local `stdio` Model Context Protocol (MCP) server built on the official `mcp` Python SDK (`mcp>=2.0.0`).
+StintLock provides a local `stdio` Model Context Protocol (MCP) server built on the official `mcp` Python SDK (`mcp>=2.0.0`).
 
 ## Security Defaults
 
@@ -14,20 +14,20 @@ AgentCheckpoint provides a local `stdio` Model Context Protocol (MCP) server bui
   - `checkpoint_export`
 - **Opt-in Write Tool:** `checkpoint_save` is registered **only** when starting the server with `--allow-write`.
 - **Workspace Containment:** All `workspace_path` parameters are canonicalized and rejected if they traverse or symlink outside the authorized repository root.
-- **No Arbitrary Shell Execution:** No MCP tool accepts arbitrary shell commands; verification runs only pre-approved commands from local `.agentcheckpoint/config.toml`.
+- **No Arbitrary Shell Execution:** No MCP tool accepts arbitrary shell commands; verification runs only pre-approved commands from local `.stintlock/config.toml`.
 
 ## Starting the Server
 
 Read-only mode (recommended default):
 
 ```bash
-agentcheckpoint mcp --workspace /path/to/repo
+stintlock mcp --workspace /path/to/repo
 ```
 
 With explicit local checkpoint creation enabled:
 
 ```bash
-agentcheckpoint mcp --workspace /path/to/repo --allow-write
+stintlock mcp --workspace /path/to/repo --allow-write
 ```
 
 ## Example Client Configuration
@@ -37,8 +37,8 @@ These configuration snippets illustrate standard `stdio` MCP registration for co
 ```json
 {
   "mcpServers": {
-    "agentcheckpoint": {
-      "command": "agentcheckpoint",
+    "stintlock": {
+      "command": "stintlock",
       "args": ["mcp", "--workspace", "/path/to/your/repo"]
     }
   }

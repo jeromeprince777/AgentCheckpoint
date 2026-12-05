@@ -10,8 +10,8 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from agentcheckpoint.cli import app
-from agentcheckpoint.integrations.github import GitHubMetadata
+from stintlock.cli import app
+from stintlock.integrations.github import GitHubMetadata
 
 runner = CliRunner()
 
@@ -178,7 +178,7 @@ def test_cli_demo_command() -> None:
 
     human = runner.invoke(app, ["demo"])
     assert human.exit_code == 0
-    assert "AgentCheckpoint Offline Demo" in human.stdout
+    assert "StintLock Offline Demo" in human.stdout
 
 
 def test_cli_terminal_renderers(tmp_path: Path) -> None:
@@ -232,7 +232,7 @@ def test_cli_save_fetch_github(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
             url=f"https://github.com/o/r/issues/{num}",
         )
 
-    monkeypatch.setattr("agentcheckpoint.cli.fetch_github_metadata", _fake_fetch)
+    monkeypatch.setattr("stintlock.cli.fetch_github_metadata", _fake_fetch)
     res = runner.invoke(
         app,
         [

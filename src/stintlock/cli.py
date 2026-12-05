@@ -1,4 +1,4 @@
-"""Typer CLI entry point for AgentCheckpoint."""
+"""Typer CLI entry point for StintLock."""
 
 from __future__ import annotations
 
@@ -10,18 +10,18 @@ import typer
 from rich.console import Console
 from rich.panel import Panel
 
-from agentcheckpoint import __version__
-from agentcheckpoint.config import load_config, resolve_database_path
-from agentcheckpoint.context.builder import build_handoff_context
-from agentcheckpoint.core.checkpoint import capture_checkpoint, init_repository_storage
-from agentcheckpoint.core.demo import run_offline_demo
-from agentcheckpoint.core.drift import diff_checkpoints, verify_checkpoint_against_workspace
-from agentcheckpoint.git.inspector import GitInspectionError, inspect_repository, resolve_repo_root
-from agentcheckpoint.integrations.agents.templates import render_agent_handoff
-from agentcheckpoint.integrations.github import fetch_github_metadata
-from agentcheckpoint.reporters.json import render_model_json, render_payload_json
-from agentcheckpoint.reporters.markdown import render_handoff_markdown
-from agentcheckpoint.reporters.terminal import (
+from stintlock import __version__
+from stintlock.config import load_config, resolve_database_path
+from stintlock.context.builder import build_handoff_context
+from stintlock.core.checkpoint import capture_checkpoint, init_repository_storage
+from stintlock.core.demo import run_offline_demo
+from stintlock.core.drift import diff_checkpoints, verify_checkpoint_against_workspace
+from stintlock.git.inspector import GitInspectionError, inspect_repository, resolve_repo_root
+from stintlock.integrations.agents.templates import render_agent_handoff
+from stintlock.integrations.github import fetch_github_metadata
+from stintlock.reporters.json import render_model_json, render_payload_json
+from stintlock.reporters.markdown import render_handoff_markdown
+from stintlock.reporters.terminal import (
     render_checkpoint_show_terminal,
     render_checkpoints_table,
     render_diff_terminal,
@@ -29,15 +29,15 @@ from agentcheckpoint.reporters.terminal import (
     render_resume_terminal,
     render_verification_report_terminal,
 )
-from agentcheckpoint.storage.database import (
+from stintlock.storage.database import (
     CheckpointNotFoundError,
     StorageCorruptionError,
     StorageError,
 )
-from agentcheckpoint.storage.repository import CheckpointStore
+from stintlock.storage.repository import CheckpointStore
 
 app = typer.Typer(
-    name="agentcheckpoint",
+    name="stintlock",
     help="Local-first, Git-aware checkpoint and handoff system for AI coding agents.",
     no_args_is_help=True,
 )
@@ -73,7 +73,7 @@ def _resolve_store(workspace: Path, db: Path | None) -> tuple[Path | None, Check
 
 def _version_callback(value: bool) -> None:
     if value:
-        typer.echo(f"agentcheckpoint {__version__}")
+        typer.echo(f"stintlock {__version__}")
         raise typer.Exit(0)
 
 
@@ -90,7 +90,7 @@ def root_callback(
         ),
     ] = False,
 ) -> None:
-    """AgentCheckpoint CLI."""
+    """StintLock CLI."""
 
 
 @app.command()
@@ -130,7 +130,7 @@ def init(
             f"[bold]Repo Root:[/bold] {res.repo_root}\n"
             f"[bold]Config:[/bold] {res.config_path}\n"
             f"[bold]Database:[/bold] {res.db_path}",
-            title="AgentCheckpoint Initialized",
+            title="StintLock Initialized",
             border_style="green",
         )
     )
@@ -526,7 +526,7 @@ def mcp(
     db: Annotated[Path | None, typer.Option("--db", help="Explicit SQLite database path.")] = None,
 ) -> None:
     """Run the local stdio MCP server (read-only by default)."""
-    from agentcheckpoint.mcp_server import run_stdio_server
+    from stintlock.mcp_server import run_stdio_server
 
     run_stdio_server(workspace=workspace, allow_write=allow_write, db_override=db)
 
@@ -554,7 +554,7 @@ def demo(
             f"[bold]Context Export Size:[/bold] {metrics.context_export_bytes} bytes\n"
             f"[bold]Secret Redaction Verified:[/bold] {metrics.redaction_verified}\n"
             f"[bold]Drift Warning Raised on Resume:[/bold] {metrics.drift_warning_present}",
-            title="AgentCheckpoint Offline Demo",
+            title="StintLock Offline Demo",
             border_style="green",
         )
     )

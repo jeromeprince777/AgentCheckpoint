@@ -1,4 +1,4 @@
-"""Versioned Pydantic data models for AgentCheckpoint."""
+"""Versioned Pydantic data models for StintLock."""
 
 from __future__ import annotations
 

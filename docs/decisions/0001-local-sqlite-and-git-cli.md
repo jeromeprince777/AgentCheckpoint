@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-AgentCheckpoint must work offline on Windows and Linux without external databases, daemons, or cloud infrastructure, while reliably inspecting Git state across edge cases (detached HEAD, unborn branches, renames, Unicode filenames, worktrees, submodules).
+StintLock must work offline on Windows and Linux without external databases, daemons, or cloud infrastructure, while reliably inspecting Git state across edge cases (detached HEAD, unborn branches, renames, Unicode filenames, worktrees, submodules).
 
 ## Decision
 
@@ -15,6 +15,6 @@ AgentCheckpoint must work offline on Windows and Linux without external database
 
 ## Consequences
 
-- Zero native C build dependencies; single `uv tool install agentcheckpoint` works cleanly on Windows and Linux.
+- Zero native C build dependencies; single `uv tool install stintlock` works cleanly on Windows and Linux.
 - NUL-delimited `porcelain=v2 -z` eliminates filename quoting/escaping bugs for spaces and Unicode paths.
 - Requires `git` CLI to be installed on `PATH`, which is standard for all target coding-agent environments.

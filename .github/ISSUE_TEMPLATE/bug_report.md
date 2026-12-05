@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a bug in AgentCheckpoint
+about: Report a bug in StintLock
 title: "fix: "
 labels: bug
 ---
@@ -12,7 +12,7 @@ Describe the unexpected behavior clearly.
 - OS: (Windows / Linux)
 - Python version:
 - Git version:
-- AgentCheckpoint version:
+- StintLock version:
 
 ## Steps to Reproduce
 1.

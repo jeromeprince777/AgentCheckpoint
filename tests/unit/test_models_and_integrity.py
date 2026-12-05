@@ -8,11 +8,11 @@ from datetime import UTC, datetime, timedelta, timezone
 import pytest
 from pydantic import ValidationError
 
-from agentcheckpoint.core.integrity import (
+from stintlock.core.integrity import (
     parse_and_verify_checkpoint_json,
     verify_checkpoint_integrity,
 )
-from agentcheckpoint.models import (
+from stintlock.models import (
     SCHEMA_VERSION,
     AgentReportedState,
     Checkpoint,

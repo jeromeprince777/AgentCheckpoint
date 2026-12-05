@@ -1,4 +1,4 @@
-# AgentCheckpoint Handoff: `ckpt_20261205T060000Z_example1`
+# StintLock Handoff: `ckpt_20261205T060000Z_example1`
 
 > **Schema:** `1.0.0` | **Source Agent:** `claude-code` | **Context Size:** 1180 chars
 

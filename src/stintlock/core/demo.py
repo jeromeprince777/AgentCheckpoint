@@ -10,12 +10,12 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
-from agentcheckpoint.context.builder import build_handoff_context
-from agentcheckpoint.context.redaction import redact_secrets
-from agentcheckpoint.core.checkpoint import capture_checkpoint, init_repository_storage
-from agentcheckpoint.core.drift import verify_checkpoint_against_workspace
-from agentcheckpoint.models import DriftStatus
-from agentcheckpoint.reporters.markdown import render_handoff_markdown
+from stintlock.context.builder import build_handoff_context
+from stintlock.context.redaction import redact_secrets
+from stintlock.core.checkpoint import capture_checkpoint, init_repository_storage
+from stintlock.core.drift import verify_checkpoint_against_workspace
+from stintlock.models import DriftStatus
+from stintlock.reporters.markdown import render_handoff_markdown
 
 
 class DemoMetrics(BaseModel):
@@ -48,7 +48,7 @@ def _run_git(repo: Path, *args: str) -> None:
 
 def run_offline_demo() -> DemoMetrics:
     """Run the 9-step offline cross-agent handoff demonstration in a temp Git repo."""
-    with tempfile.TemporaryDirectory(prefix="agentcheckpoint_demo_") as tmp_dir:
+    with tempfile.TemporaryDirectory(prefix="stintlock_demo_") as tmp_dir:
         tmp = Path(tmp_dir)
         repo = tmp / "synthetic_repo"
         repo.mkdir(parents=True, exist_ok=True)

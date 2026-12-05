@@ -6,11 +6,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from agentcheckpoint.config import VerificationCommandConfig, VerificationConfig, load_config
-from agentcheckpoint.core.drift import diff_checkpoints, verify_checkpoint_against_workspace
-from agentcheckpoint.core.verification import run_verification_command, run_verification_suite
-from agentcheckpoint.git.inspector import inspect_repository
-from agentcheckpoint.models import (
+from stintlock.config import VerificationCommandConfig, VerificationConfig, load_config
+from stintlock.core.drift import diff_checkpoints, verify_checkpoint_against_workspace
+from stintlock.core.verification import run_verification_command, run_verification_suite
+from stintlock.git.inspector import inspect_repository
+from stintlock.models import (
     AgentReportedState,
     Checkpoint,
     ClaimItem,
@@ -178,7 +178,7 @@ def test_drift_detection_and_diff_checkpoints(tmp_path: Path) -> None:
 
 def test_load_config_from_local_file(tmp_path: Path) -> None:
     repo = _init_repo(tmp_path / "cfg_repo")
-    cfg_dir = repo / ".agentcheckpoint"
+    cfg_dir = repo / ".stintlock"
     cfg_dir.mkdir()
     (cfg_dir / "config.toml").write_text(
         "[verification]\n"

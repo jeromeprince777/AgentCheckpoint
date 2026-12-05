@@ -6,10 +6,10 @@ import subprocess
 import time
 from pathlib import Path
 
-from agentcheckpoint.config import VerificationCommandConfig, VerificationConfig
-from agentcheckpoint.context.redaction import redact_secrets
-from agentcheckpoint.git.inspector import inspect_repository
-from agentcheckpoint.models import (
+from stintlock.config import VerificationCommandConfig, VerificationConfig
+from stintlock.context.redaction import redact_secrets
+from stintlock.git.inspector import inspect_repository
+from stintlock.models import (
     EvidenceStatus,
     VerificationEvidence,
     VerificationOutcome,

@@ -7,7 +7,7 @@ Closes #
 - `uv run ruff check .`:
 - `uv run ruff format --check .`:
 - `uv run pyright`:
-- `uv run pytest --cov=agentcheckpoint`:
+- `uv run pytest --cov=stintlock`:
 
 ## Security Considerations
 - [ ] No `shell=True` introduced

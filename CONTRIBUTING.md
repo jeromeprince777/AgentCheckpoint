@@ -1,6 +1,6 @@
-# Contributing to AgentCheckpoint
+# Contributing to StintLock
 
-Thank you for contributing to AgentCheckpoint!
+Thank you for contributing to StintLock!
 
 ## Development Setup
 
@@ -16,7 +16,7 @@ All pull requests must pass linting, formatting, static type checking, tests, an
 uv run ruff check .
 uv run ruff format --check .
 uv run pyright
-uv run pytest --cov=agentcheckpoint
+uv run pytest --cov=stintlock
 uv build
 ```
 

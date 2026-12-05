@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from agentcheckpoint.context.builder import HandoffContext
-from agentcheckpoint.reporters.markdown import render_handoff_markdown
+from stintlock.context.builder import HandoffContext
+from stintlock.reporters.markdown import render_handoff_markdown
 
 
 @dataclass(frozen=True)
@@ -80,7 +80,7 @@ def render_agent_handoff(ctx: HandoffContext, agent_name: str) -> str:
     body = render_handoff_markdown(ctx)
     header = "\n".join(
         [
-            f"<!-- AgentCheckpoint Handoff Template: {spec.display_name} ({spec.agent_id}) -->",
+            f"<!-- StintLock Handoff Template: {spec.display_name} ({spec.agent_id}) -->",
             f"**Target Agent:** {spec.display_name}",
             f"**Handoff Protocol:** {spec.workflow_guidance}",
             "",

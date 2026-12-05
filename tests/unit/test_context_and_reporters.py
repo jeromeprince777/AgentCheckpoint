@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from agentcheckpoint.context.builder import UNTRUSTED_DATA_NOTICE, build_handoff_context
-from agentcheckpoint.models import (
+from stintlock.context.builder import UNTRUSTED_DATA_NOTICE, build_handoff_context
+from stintlock.models import (
     AgentReportedState,
     Checkpoint,
     ClaimItem,
@@ -18,8 +18,8 @@ from agentcheckpoint.models import (
     VerificationOutcome,
     VerificationReport,
 )
-from agentcheckpoint.reporters.json import render_model_json, render_payload_json
-from agentcheckpoint.reporters.markdown import render_handoff_markdown
+from stintlock.reporters.json import render_model_json, render_payload_json
+from stintlock.reporters.markdown import render_handoff_markdown
 
 
 def _make_checkpoint_with_secrets_and_malice() -> Checkpoint:

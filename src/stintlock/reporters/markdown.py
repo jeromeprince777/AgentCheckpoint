@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from agentcheckpoint.context.builder import HandoffContext
+from stintlock.context.builder import HandoffContext
 
 
 def _bullet_section(title: str, items: list[str], empty_text: str = "_None recorded._") -> str:
@@ -18,7 +18,7 @@ def _bullet_section(title: str, items: list[str], empty_text: str = "_None recor
 def render_handoff_markdown(ctx: HandoffContext) -> str:
     """Render a 12-section HandoffContext into portable Markdown."""
     parts: list[str] = [
-        f"# AgentCheckpoint Handoff: `{ctx.checkpoint_id}`",
+        f"# StintLock Handoff: `{ctx.checkpoint_id}`",
         "",
         f"> **Schema:** `{ctx.schema_version}` | **Source Agent:** `{ctx.source_agent}` "
         f"| **Context Size:** {ctx.context_chars} chars"

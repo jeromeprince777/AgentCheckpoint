@@ -8,13 +8,13 @@ from pathlib import Path
 
 import pytest
 
-from agentcheckpoint.context.builder import build_handoff_context
-from agentcheckpoint.integrations.agents.templates import (
+from stintlock.context.builder import build_handoff_context
+from stintlock.integrations.agents.templates import (
     SUPPORTED_AGENT_TEMPLATES,
     render_agent_handoff,
 )
-from agentcheckpoint.integrations.github import fetch_github_metadata, normalize_github_number
-from agentcheckpoint.models import (
+from stintlock.integrations.github import fetch_github_metadata, normalize_github_number
+from stintlock.models import (
     AgentReportedState,
     Checkpoint,
     ClaimItem,

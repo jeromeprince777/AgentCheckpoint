@@ -4,17 +4,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from agentcheckpoint.git import fingerprint
-from agentcheckpoint.models import FileEntry
+from stintlock.git import fingerprint
+from stintlock.models import FileEntry
 
 
 def test_sensitive_exclusion_reasons() -> None:
     assert fingerprint.sensitive_exclusion_reason(".env") == "sensitive_file"
     assert fingerprint.sensitive_exclusion_reason(".env.production") == "sensitive_file"
     assert fingerprint.sensitive_exclusion_reason("certs/server.pem") == "sensitive_file"
-    assert fingerprint.sensitive_exclusion_reason(".agentcheckpoint/db.sqlite") == (
-        "checkpoint_storage"
-    )
+    assert fingerprint.sensitive_exclusion_reason(".stintlock/db.sqlite") == ("checkpoint_storage")
     assert fingerprint.sensitive_exclusion_reason("src/main.py") is None
 
 

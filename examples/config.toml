@@ -1,4 +1,4 @@
-# Example `.agentcheckpoint/config.toml` verification profile
+# Example `.stintlock/config.toml` verification profile
 
 [storage]
 mode = "user_data"

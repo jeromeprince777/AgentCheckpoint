@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agentcheckpoint"
+name = "stintlock"
 version = "0.1.0"
 description = "Local-first, Git-aware checkpoint and handoff system for transferring unfinished engineering tasks between AI coding agents."
 readme = "README.md"
@@ -34,12 +34,12 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/jeromeprince777/AgentCheckpoint"
-Repository = "https://github.com/jeromeprince777/AgentCheckpoint"
-Issues = "https://github.com/jeromeprince777/AgentCheckpoint/issues"
+Homepage = "https://github.com/jeromeprince777/StintLock"
+Repository = "https://github.com/jeromeprince777/StintLock"
+Issues = "https://github.com/jeromeprince777/StintLock/issues"
 
 [project.scripts]
-agentcheckpoint = "agentcheckpoint.cli:main"
+stintlock = "stintlock.cli:main"
 
 [dependency-groups]
 dev = [
@@ -51,7 +51,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/agentcheckpoint"]
+packages = ["src/stintlock"]
 
 [tool.ruff]
 target-version = "py311"
@@ -75,7 +75,7 @@ testpaths = ["tests"]
 addopts = "-q --strict-markers"
 
 [tool.coverage.run]
-source = ["agentcheckpoint"]
+source = ["stintlock"]
 branch = true
 
 [tool.coverage.report]
