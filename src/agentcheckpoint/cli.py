@@ -17,6 +17,7 @@ from agentcheckpoint.core.checkpoint import capture_checkpoint, init_repository_
 from agentcheckpoint.core.demo import run_offline_demo
 from agentcheckpoint.core.drift import diff_checkpoints, verify_checkpoint_against_workspace
 from agentcheckpoint.git.inspector import GitInspectionError, inspect_repository, resolve_repo_root
+from agentcheckpoint.integrations.agents.templates import render_agent_handoff
 from agentcheckpoint.reporters.json import render_model_json, render_payload_json
 from agentcheckpoint.reporters.markdown import render_handoff_markdown
 from agentcheckpoint.reporters.terminal import (
@@ -384,6 +385,16 @@ def resume(
     max_chars: Annotated[
         int | None, typer.Option("--max-chars", help="Maximum context character budget.")
     ] = None,
+    template: Annotated[
+        str | None,
+        typer.Option(
+            "--template",
+            help=(
+                "Agent handoff template "
+                "(antigravity, claude-code, codex, gemini-cli, cursor, opencode)."
+            ),
+        ),
+    ] = None,
     db: Annotated[Path | None, typer.Option("--db", help="Explicit SQLite database path.")] = None,
     json_output: Annotated[bool, typer.Option("--json", help="Emit JSON output.")] = False,
 ) -> None:
@@ -414,6 +425,12 @@ def resume(
         typer.echo(render_model_json(ctx))
     elif output_format == ResumeFormat.TERMINAL:
         render_resume_terminal(console, ctx)
+    elif template is not None:
+        try:
+            typer.echo(render_agent_handoff(ctx, template))
+        except ValueError as exc:
+            err_console.print(f"[red]Error:[/red] {exc}")
+            raise typer.Exit(1) from exc
     else:
         typer.echo(render_handoff_markdown(ctx))
 
@@ -429,6 +446,10 @@ def export(
     ] = None,
     max_chars: Annotated[
         int | None, typer.Option("--max-chars", help="Max characters for markdown export.")
+    ] = None,
+    template: Annotated[
+        str | None,
+        typer.Option("--template", help="Optional agent-specific handoff template."),
     ] = None,
     workspace: Annotated[Path, typer.Option("--workspace", "-C", help="Repository path.")] = Path(
         "."
@@ -452,7 +473,14 @@ def export(
         cfg = load_config(repo_root)
         budget = max_chars if max_chars is not None else cfg.context.default_max_chars
         ctx = build_handoff_context(ckpt, max_chars=budget)
-        rendered = render_handoff_markdown(ctx)
+        if template is not None:
+            try:
+                rendered = render_agent_handoff(ctx, template)
+            except ValueError as exc:
+                err_console.print(f"[red]Error:[/red] {exc}")
+                raise typer.Exit(1) from exc
+        else:
+            rendered = render_handoff_markdown(ctx)
 
     if output_file is not None:
         output_file.parent.mkdir(parents=True, exist_ok=True)
