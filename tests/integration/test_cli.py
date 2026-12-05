@@ -7,9 +7,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 from typer.testing import CliRunner
 
 from agentcheckpoint.cli import app
+from agentcheckpoint.integrations.github import GitHubMetadata
 
 runner = CliRunner()
 
@@ -214,3 +216,42 @@ def test_cli_terminal_renderers(tmp_path: Path) -> None:
     )
     assert tmpl.exit_code == 0
     assert "Target Agent:** OpenAI Codex" in tmpl.stdout
+
+
+def test_cli_save_fetch_github(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = _init_repo(tmp_path / "gh_repo")
+    db_path = tmp_path / "gh.db"
+
+    def _fake_fetch(workspace: Path, *, kind: str, ref: str) -> GitHubMetadata:
+        num = int(ref.lstrip("#"))
+        return GitHubMetadata(
+            kind=kind,
+            number=num,
+            title=f"Mock {kind} {ref}",
+            state="OPEN",
+            url=f"https://github.com/o/r/issues/{num}",
+        )
+
+    monkeypatch.setattr("agentcheckpoint.cli.fetch_github_metadata", _fake_fetch)
+    res = runner.invoke(
+        app,
+        [
+            "save",
+            "--task",
+            "Integrate metadata",
+            "--issue",
+            "#14",
+            "--pr",
+            "#15",
+            "--fetch-github",
+            "-C",
+            str(repo),
+            "--db",
+            str(db_path),
+            "--json",
+        ],
+    )
+    assert res.exit_code == 0
+    notes = json.loads(res.stdout)["agent_reported"]["notes"]
+    assert "GitHub Issue #14 [OPEN]: Mock issue #14" in notes
+    assert "GitHub PR #15 [OPEN]: Mock pr #15" in notes

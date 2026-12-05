@@ -18,6 +18,7 @@ from agentcheckpoint.core.demo import run_offline_demo
 from agentcheckpoint.core.drift import diff_checkpoints, verify_checkpoint_against_workspace
 from agentcheckpoint.git.inspector import GitInspectionError, inspect_repository, resolve_repo_root
 from agentcheckpoint.integrations.agents.templates import render_agent_handoff
+from agentcheckpoint.integrations.github import fetch_github_metadata
 from agentcheckpoint.reporters.json import render_model_json, render_payload_json
 from agentcheckpoint.reporters.markdown import render_handoff_markdown
 from agentcheckpoint.reporters.terminal import (
@@ -160,6 +161,13 @@ def save(
     ] = None,
     issue: Annotated[str | None, typer.Option("--issue", help="GitHub issue reference.")] = None,
     pr: Annotated[str | None, typer.Option("--pr", help="GitHub PR reference.")] = None,
+    fetch_github: Annotated[
+        bool,
+        typer.Option(
+            "--fetch-github",
+            help="Optionally fetch read-only issue/PR metadata via local `gh` CLI.",
+        ),
+    ] = False,
     verify: Annotated[
         bool, typer.Option("--verify/--no-verify", help="Run approved local verification commands.")
     ] = False,
@@ -174,6 +182,21 @@ def save(
     json_output: Annotated[bool, typer.Option("--json", help="Emit JSON output.")] = False,
 ) -> None:
     """Capture an immutable checkpoint of observed Git state and agent context."""
+    notes_lines: list[str] = []
+    if fetch_github:
+        if issue:
+            issue_meta = fetch_github_metadata(workspace, kind="issue", ref=issue)
+            if issue_meta is not None:
+                notes_lines.append(
+                    f"GitHub Issue #{issue_meta.number} [{issue_meta.state}]: {issue_meta.title}"
+                )
+        if pr:
+            pr_meta = fetch_github_metadata(workspace, kind="pr", ref=pr)
+            if pr_meta is not None:
+                notes_lines.append(
+                    f"GitHub PR #{pr_meta.number} [{pr_meta.state}]: {pr_meta.title}"
+                )
+
     try:
         ckpt = capture_checkpoint(
             workspace,
@@ -186,6 +209,7 @@ def save(
             rejected_approaches=rejected,
             known_blockers=blocker,
             suggested_next_action=next_action,
+            notes="\n".join(notes_lines),
             github_issue=issue,
             github_pr=pr,
             verify=verify,
