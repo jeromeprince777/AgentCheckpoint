@@ -48,3 +48,6 @@ jobs:
 
       - name: Build package
         run: uv build
+
+      - name: Validate built distributions
+        run: uvx twine check dist/*
