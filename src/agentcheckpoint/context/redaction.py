@@ -79,7 +79,20 @@ def redact_secrets(text: str) -> RedactionResult:
         elif rule_name == "url_credentials":
             redacted, count = pattern.subn(rf"\1{REDACTED_PLACEHOLDER}\3", redacted)
         elif rule_name == "env_secret_assignment":
-            redacted, count = pattern.subn(rf"\1\2\3{REDACTED_PLACEHOLDER}\3", redacted)
+            matches_replaced = 0
+
+            def _replace_env(match: re.Match[str]) -> str:
+                nonlocal matches_replaced
+                if match.group(4) == REDACTED_PLACEHOLDER:
+                    return match.group(0)
+                matches_replaced += 1
+                return (
+                    f"{match.group(1)}{match.group(2)}{match.group(3)}"
+                    f"{REDACTED_PLACEHOLDER}{match.group(3)}"
+                )
+
+            redacted = pattern.sub(_replace_env, redacted)
+            count = matches_replaced
         else:
             redacted, count = pattern.subn(REDACTED_PLACEHOLDER, redacted)
 
