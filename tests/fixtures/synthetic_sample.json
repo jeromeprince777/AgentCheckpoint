@@ -1,0 +1,5 @@
+{
+  "description": "Synthetic sample fixture metadata for AgentCheckpoint documentation and tests",
+  "sample_objective": "Implement JWT token expiry validation",
+  "sample_secret_prefix_parts": ["ghp_", "0000000000000000000000000000"]
+}

@@ -31,6 +31,8 @@ uv run agentcheckpoint --version
 
 ## Quickstart
 
+![AgentCheckpoint Terminal Demo](docs/assets/demo.gif)
+
 ```bash
 # 1. Initialize local config and storage for your Git repository
 agentcheckpoint init
