@@ -208,3 +208,9 @@ def test_cli_terminal_renderers(tmp_path: Path) -> None:
         ).exit_code
         == 0
     )
+    tmpl = runner.invoke(
+        app,
+        ["resume", c1, "--template", "codex", "-C", str(repo), "--db", str(db_path)],
+    )
+    assert tmpl.exit_code == 0
+    assert "Target Agent:** OpenAI Codex" in tmpl.stdout
