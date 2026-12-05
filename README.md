@@ -1,65 +1,124 @@
-# AgentCheckpoint
+<div align="center">
 
-**Local-first, Git-aware checkpoint and handoff system for transferring unfinished software engineering tasks between AI coding agents without trusting unverified claims.**
+<img src="docs/assets/hero.svg" alt="AgentCheckpoint — Local-first, Git-backed handoff & verification checkpoints for AI coding agents" width="100%" />
 
-AgentCheckpoint snapshots observed Git repository state, SHA-256 working-tree fingerprints, and developer-approved verification command results alongside clearly separated agent-reported tasks, architectural decisions, rejected approaches, and blockers.
+<p align="center">
+  <a href="https://github.com/jeromeprince777/AgentCheckpoint/actions/workflows/ci.yml"><img src="https://github.com/jeromeprince777/AgentCheckpoint/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/jeromeprince777/AgentCheckpoint/actions/workflows/security.yml"><img src="https://github.com/jeromeprince777/AgentCheckpoint/actions/workflows/security.yml/badge.svg" alt="Security" /></a>
+  <a href="https://github.com/jeromeprince777/AgentCheckpoint/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-38bdf8.svg" alt="Release v0.1.0" /></a>
+  <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-34d399.svg" alt="Python 3.11 | 3.12 | 3.13" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a78bfa.svg" alt="MIT License" /></a>
+</p>
+
+**Transfer unfinished software engineering tasks between AI coding agents without losing context or trusting unverified claims.**
+
+Supports workflows across **Antigravity**, **Claude Code**, **Codex**, **Gemini CLI**, **Cursor**, and **OpenCode** — offline, local-first, and without paid API keys or cloud services.
+
+</div>
+
+---
+
+## Live Animated Terminal Demo
+
+<div align="center">
+  <img src="docs/assets/demo.gif" alt="AgentCheckpoint live animated terminal demo" width="845" />
+</div>
+
+---
+
+## Verified CLI Output Screenshot
+
+Captured directly from a local end-to-end run (`agentcheckpoint status`, clean `verify`, post-edit drift detection, and read-only `resume`):
+
+<div align="center">
+  <img src="docs/assets/cli-workflow-screenshot.png" alt="AgentCheckpoint verified CLI workflow screenshot" width="845" />
+</div>
+
+---
 
 ## Why AgentCheckpoint?
 
-Existing cross-agent tools typically translate raw chat logs or generate unstructured Markdown summaries—propagating hallucinated "tests pass" claims, stale context after files change, and potential secrets or prompt injections. See [docs/competitive-analysis.md](docs/competitive-analysis.md) for a detailed comparison against CatchUp, Agent Relay, Catalyst, and Baton.
+Existing cross-agent handoff tools typically convert raw chat transcripts or generate unverified Markdown summaries—propagating hallucinated *"all tests pass"* claims, stale context after files change, and potential secret leakage. See [docs/competitive-analysis.md](docs/competitive-analysis.md) for a full comparison against CatchUp, Agent Relay, Catalyst, and Baton.
 
-AgentCheckpoint enforces three invariants:
+| Guarantee | How AgentCheckpoint Enforces It |
+|---|---|
+| **Observed vs. Claimed Separation** | Every field carries an explicit `EvidenceStatus` (`observed`, `agent_reported`, `unverified`, `stale`). Agent claims can never masquerade as `observed`. |
+| **Git-Backed Fingerprinting** | Machine-readable `git -c core.quotePath=false status --porcelain=v2 --branch -z` + SHA-256 hashes across `HEAD`, index, unstaged changes, and untracked files. |
+| **Stale Evidence & Drift Guard** | Emits `VERIFIED_STATE_MATCH`, `WORKING_TREE_CHANGED`, `BRANCH_CHANGED`, `HEAD_CHANGED`, `REPOSITORY_MISMATCH`, `CHECKPOINT_CORRUPTED`, and `INCOMPLETE_EVIDENCE`. |
+| **Untrusted Data Boundary** | Checkpoints are portable data artifacts, never executable scripts. `verify` and `resume` never overwrite files, alter Git history, or run embedded commands. |
+| **Privacy-First Local Storage** | Stores immutable records in local SQLite (`user_data` or gitignored `.agentcheckpoint/`), excludes `.env*`/keys, and redacts credentials on output. |
 
-1. **Observed Facts vs. Agent Claims:** Every field is explicitly classified as `observed`, `agent_reported`, `unverified`, or `stale`.
-2. **Drift & Stale Evidence Detection:** Before resuming work, `verify` and `resume` re-inspect Git state (`porcelain=v2 -z`) and warn if branches, `HEAD`, or working-tree fingerprints changed.
-3. **Untrusted Data Boundary:** Checkpoints are portable context artifacts, never executable scripts. Resuming never edits files, alters Git history, or runs commands embedded in checkpoints.
+---
 
-## Installation
+## Quickstart
 
-Install globally with `uv` (once published on PyPI):
-
-```bash
-uv tool install agentcheckpoint
-```
-
-Or run from source in a cloned repository:
+### Installation
 
 ```bash
+# Run or install from source
+git clone https://github.com/jeromeprince777/AgentCheckpoint.git
+cd AgentCheckpoint
 uv sync --locked
 uv run agentcheckpoint --version
 ```
 
-## Quickstart
+*(Once published on PyPI, install globally with `uv tool install agentcheckpoint`.)*
 
-![AgentCheckpoint Terminal Demo](docs/assets/demo.gif)
+### Workflow
 
 ```bash
-# 1. Initialize local config and storage for your Git repository
+# 1. Initialize local config and storage for a Git repository
 agentcheckpoint init
 
 # 2. Inspect observed Git state without modifying anything
 agentcheckpoint status
 
-# 3. Capture a checkpoint (optionally running approved verification commands in .agentcheckpoint/config.toml)
+# 3. Save an immutable checkpoint (opt-in verification runs only commands in .agentcheckpoint/config.toml)
 agentcheckpoint save \
-  --task "Implement JWT authentication" \
+  --task "Implement token validator and expiry checks" \
   --agent claude-code \
-  --done "Added token parser" \
-  --pending "Add refresh endpoint tests" \
-  --decision "Use stateless verification" \
-  --rejected "Rejected global mutable session cache" \
+  --done "Implemented validate()" \
+  --pending "Add expiry validation" \
+  --decision "Stateless validation" \
+  --rejected "Rejected global session cache" \
+  --blocker "Need clock skew tolerance config" \
+  --next-action "Add expiry test in tokens.py" \
   --verify
 
-# 4. Verify repository state before another agent continues
+# 4. Verify repository state before the receiving agent continues
 agentcheckpoint verify CHECKPOINT_ID
 
-# 5. Generate a read-only handoff context for the receiving agent
+# 5. Generate a read-only 12-section handoff formatted for the target agent
 agentcheckpoint resume CHECKPOINT_ID --template codex
 
-# 6. Export portable Markdown or JSON, or run the offline demo
+# 6. Export portable Markdown/JSON, diff checkpoints, or run the synthetic offline demo
+agentcheckpoint diff CHECKPOINT_A CHECKPOINT_B
 agentcheckpoint export CHECKPOINT_ID --format markdown
 agentcheckpoint demo
 ```
+
+<details>
+<summary><strong>Preview: 12-Section Handoff Report Structure &amp; Local Verification Config</strong></summary>
+
+Every Markdown/JSON handoff includes:
+1. Current Development Objective (`agent_reported`)
+2. Acceptance Criteria (`agent_reported`)
+3. Verified Repository State (`observed` / `stale`)
+4. Relevant Changed Files (`observed`)
+5. Completed Work (`agent_reported`)
+6. Pending Tasks (`agent_reported`)
+7. Architectural Decisions (`agent_reported`)
+8. Previously Rejected Approaches (`agent_reported`)
+9. Verified Test Evidence (`observed` / `stale`)
+10. Stale or Unverified Claims (`stale` / `unverified`)
+11. Known Blockers (`agent_reported`)
+12. Recommended Next Action (`agent_reported`)
+
+See [examples/handoff-example.md](examples/handoff-example.md) and [examples/config.toml](examples/config.toml).
+
+</details>
+
+---
 
 ## Architecture
 
@@ -76,6 +135,8 @@ flowchart TD
     Context --> Reporters["Markdown / JSON / Terminal / Agent Templates"]
 ```
 
+---
+
 ## Evidence Classification
 
 | Status | Meaning |
@@ -85,28 +146,32 @@ flowchart TD
 | `unverified` | Lacks corroborating observed verification evidence |
 | `stale` | Observed state or test output invalidated by subsequent repository changes |
 
-## Supported Platforms
+---
 
-| Platform | Python | Status |
-|---|---|---|
-| Linux (`ubuntu-latest`) | 3.11, 3.12, 3.13 | Supported (CI configured) |
-| Windows (`windows-latest`) | 3.11, 3.12, 3.13 | Supported & tested locally (Python 3.13) |
+## MCP Integration (Read-Only Default)
 
-## MCP Integration
-
-Start the local `stdio` MCP server in read-only mode (default):
+Start the local `stdio` MCP server (`mcp>=2.0.0`, no network listener):
 
 ```bash
+# Read-only inspection tools only (recommended default)
 agentcheckpoint mcp --workspace /path/to/repo
-```
 
-Enable explicit checkpoint creation via `--allow-write`:
-
-```bash
+# Explicitly opt in to local checkpoint creation
 agentcheckpoint mcp --workspace /path/to/repo --allow-write
 ```
 
-See [docs/mcp-integration.md](docs/mcp-integration.md) for tool definitions, security containment, and client configuration examples.
+Exposed tools: `repository_status`, `checkpoint_list`, `checkpoint_get`, `checkpoint_verify`, `checkpoint_compare`, `checkpoint_export`, and opt-in `checkpoint_save`. See [docs/mcp-integration.md](docs/mcp-integration.md) for security boundaries and client configuration examples.
+
+---
+
+## Supported Platforms
+
+| Platform | Python Versions | CI Status |
+|---|---|---|
+| Linux (`ubuntu-latest`) | 3.11, 3.12, 3.13 | Verified on GitHub Actions |
+| Windows (`windows-latest`) | 3.11, 3.12, 3.13 | Verified on GitHub Actions & locally |
+
+---
 
 ## Documentation
 
@@ -116,9 +181,7 @@ See [docs/mcp-integration.md](docs/mcp-integration.md) for tool definitions, sec
 - [Security & Trust Model](docs/security.md)
 - [MCP Integration Guide](docs/mcp-integration.md)
 - [Architecture Decision Records](docs/decisions/0001-local-sqlite-and-git-cli.md)
-- [Contributing Guide](CONTRIBUTING.md)
-- [Security Policy](SECURITY.md)
-- [Changelog](CHANGELOG.md)
+- [Contributing Guide](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Known Limitations
 

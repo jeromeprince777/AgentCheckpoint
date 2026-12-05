@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 250" width="920" height="250" role="img" aria-label="AgentCheckpoint animated architecture banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="55%" stop-color="#11192b"/>
+      <stop offset="100%" stop-color="#0d1522"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Card -->
+  <rect width="920" height="250" rx="16" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#1e293b" stroke-width="0.6" opacity="0.45">
+    <line x1="0" y1="50" x2="920" y2="50"/>
+    <line x1="0" y1="100" x2="920" y2="100"/>
+    <line x1="0" y1="150" x2="920" y2="150"/>
+    <line x1="0" y1="200" x2="920" y2="200"/>
+    <line x1="184" y1="0" x2="184" y2="250"/>
+    <line x1="368" y1="0" x2="368" y2="250"/>
+    <line x1="552" y1="0" x2="552" y2="250"/>
+    <line x1="736" y1="0" x2="736" y2="250"/>
+  </g>
+
+  <!-- Top Accent Bar -->
+  <rect x="32" y="24" width="140" height="4" rx="2" fill="url(#accentGrad)">
+    <animate attributeName="width" values="140;220;140" dur="4s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Title & Subtitle -->
+  <text x="32" y="64" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="32" font-weight="700" fill="#f8fafc">
+    AgentCheckpoint
+  </text>
+  <text x="32" y="92" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" fill="#94a3b8">
+    Local-first, Git-backed handoff &amp; verification checkpoints for AI coding agents
+  </text>
+
+  <!-- Pill Badges -->
+  <g font-family="Consolas, monospace" font-size="11.5" font-weight="600">
+    <rect x="616" y="34" width="84" height="24" rx="12" fill="#0f293a" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="658" y="50" text-anchor="middle" fill="#38bdf8">v0.1.0</text>
+
+    <rect x="708" y="34" width="94" height="24" rx="12" fill="#0f2e25" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="755" y="50" text-anchor="middle" fill="#34d399">LOCAL-FIRST</text>
+
+    <rect x="810" y="34" width="78" height="24" rx="12" fill="#1e1b38" stroke="#a78bfa" stroke-opacity="0.5"/>
+    <text x="849" y="50" text-anchor="middle" fill="#c4b5fd">MCP STDIO</text>
+  </g>
+
+  <!-- Animated Pipeline Connectors -->
+  <line x1="210" y1="168" x2="258" y2="168" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </line>
+  <line x1="436" y1="168" x2="484" y2="168" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </line>
+  <line x1="662" y1="168" x2="710" y2="168" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Moving Pulse Dot -->
+  <circle cy="168" r="4.5" fill="#34d399" filter="url(#glow)">
+    <animate attributeName="cx" values="120;347;573;800" dur="4.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.3;1;1;0.4" dur="4.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Stage 1 -->
+  <rect x="32" y="130" width="178" height="76" rx="10" fill="#131c2e" stroke="#38bdf8" stroke-opacity="0.55"/>
+  <text x="48" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#38bdf8">1. Observed Git State</text>
+  <text x="48" y="176" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">porcelain=v2 -z</text>
+  <text x="48" y="193" font-family="Consolas, monospace" font-size="11" fill="#64748b">staged + unstaged</text>
+
+  <!-- Stage 2 -->
+  <rect x="258" y="130" width="178" height="76" rx="10" fill="#131c2e" stroke="#34d399" stroke-opacity="0.55"/>
+  <text x="274" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#34d399">2. Verified Seal</text>
+  <text x="274" y="176" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">SHA-256 + SQLite</text>
+  <text x="274" y="193" font-family="Consolas, monospace" font-size="11" fill="#64748b">opt-in checks only</text>
+
+  <!-- Stage 3 -->
+  <rect x="484" y="130" width="178" height="76" rx="10" fill="#131c2e" stroke="#fbbf24" stroke-opacity="0.55"/>
+  <text x="500" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#fbbf24">3. Drift &amp; Stale Guard</text>
+  <text x="500" y="176" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">detects file edits</text>
+  <text x="500" y="193" font-family="Consolas, monospace" font-size="11" fill="#64748b">flags stale claims</text>
+
+  <!-- Stage 4 -->
+  <rect x="710" y="130" width="178" height="76" rx="10" fill="#131c2e" stroke="#a78bfa" stroke-opacity="0.55"/>
+  <text x="726" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#c4b5fd">4. Read-Only Handoff</text>
+  <text x="726" y="176" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">Markdown / JSON / MCP</text>
+  <text x="726" y="193" font-family="Consolas, monospace" font-size="11" fill="#64748b">redacted + budgeted</text>
+</svg>
