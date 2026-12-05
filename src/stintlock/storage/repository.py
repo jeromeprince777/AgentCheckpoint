@@ -7,9 +7,9 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
-from agentcheckpoint.core.integrity import IntegrityCheckResult, parse_and_verify_checkpoint_json
-from agentcheckpoint.models import Checkpoint
-from agentcheckpoint.storage.database import (
+from stintlock.core.integrity import IntegrityCheckResult, parse_and_verify_checkpoint_json
+from stintlock.models import Checkpoint
+from stintlock.storage.database import (
     CheckpointAlreadyExistsError,
     CheckpointDatabase,
     CheckpointNotFoundError,

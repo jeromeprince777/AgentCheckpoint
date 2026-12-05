@@ -10,8 +10,8 @@
 3. **Non-destructive inspection and resume.**
    - `status`, `verify`, `diff`, `resume`, and `export` never modify tracked files, stage/unstage files, switch branches, or alter Git history.
 4. **Local-first privacy.**
-   - Checkpoint databases reside in per-user OS application data directories by default (or an explicitly gitignored `.agentcheckpoint/` directory).
-   - AgentCheckpoint never reads browser cookies, provider API keys, or private agent session logs automatically.
+   - Checkpoint databases reside in per-user OS application data directories by default (or an explicitly gitignored `.stintlock/` directory).
+   - StintLock never reads browser cookies, provider API keys, or private agent session logs automatically.
    - Sensitive files (`.env`, private keys, credential stores) are excluded from content fingerprinting and flagged/redacted if matched in command output.
 5. **Path traversal & symlink containment.**
    - Workspace paths, file paths from Git, and MCP tool arguments are canonicalized and verified to stay within the authorized repository root.

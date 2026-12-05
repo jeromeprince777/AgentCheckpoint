@@ -10,15 +10,15 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from agentcheckpoint.cli import app
-from agentcheckpoint.context.builder import UNTRUSTED_DATA_NOTICE, build_handoff_context
-from agentcheckpoint.core.drift import verify_checkpoint_against_workspace
-from agentcheckpoint.git.inspector import (
+from stintlock.cli import app
+from stintlock.context.builder import UNTRUSTED_DATA_NOTICE, build_handoff_context
+from stintlock.core.drift import verify_checkpoint_against_workspace
+from stintlock.git.inspector import (
     GitInspectionError,
     inspect_repository,
     sanitize_remote_url,
 )
-from agentcheckpoint.models import (
+from stintlock.models import (
     AgentReportedState,
     Checkpoint,
     ClaimItem,
@@ -27,7 +27,7 @@ from agentcheckpoint.models import (
     VerificationEvidence,
     VerificationOutcome,
 )
-from agentcheckpoint.storage.repository import CheckpointStore
+from stintlock.storage.repository import CheckpointStore
 
 runner = CliRunner()
 

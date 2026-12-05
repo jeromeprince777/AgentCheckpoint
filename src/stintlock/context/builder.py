@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from agentcheckpoint.context.budget import BudgetedSection, apply_context_budget
-from agentcheckpoint.context.redaction import redact_secrets
-from agentcheckpoint.models import (
+from stintlock.context.budget import BudgetedSection, apply_context_budget
+from stintlock.context.redaction import redact_secrets
+from stintlock.models import (
     Checkpoint,
     EvidenceStatus,
     VerificationOutcome,

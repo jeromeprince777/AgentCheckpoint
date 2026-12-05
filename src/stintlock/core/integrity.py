@@ -8,7 +8,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from agentcheckpoint.models import (
+from stintlock.models import (
     SUPPORTED_SCHEMA_VERSIONS,
     Checkpoint,
     DriftFinding,

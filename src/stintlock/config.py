@@ -63,8 +63,8 @@ class ContextConfig(BaseModel):
     default_max_chars: int = Field(default=12000, ge=1000, le=500_000)
 
 
-class AgentCheckpointConfig(BaseModel):
-    """Root local configuration for AgentCheckpoint."""
+class StintLockConfig(BaseModel):
+    """Root local configuration for StintLock."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -73,8 +73,8 @@ class AgentCheckpointConfig(BaseModel):
     context: ContextConfig = Field(default_factory=ContextConfig)
 
 
-DEFAULT_CONFIG_TEMPLATE = """# AgentCheckpoint trusted local configuration.
-# Only commands listed here will be executed by `agentcheckpoint save --verify` or `verify`.
+DEFAULT_CONFIG_TEMPLATE = """# StintLock trusted local configuration.
+# Only commands listed here will be executed by `stintlock save --verify` or `verify`.
 
 [storage]
 mode = "user_data"
@@ -103,32 +103,30 @@ max_output_bytes = 32768
 
 
 def default_user_data_dir() -> Path:
-    """Return the cross-platform per-user application data directory for AgentCheckpoint."""
-    override = os.environ.get("AGENTCHECKPOINT_DATA_DIR")
+    """Return the cross-platform per-user application data directory for StintLock."""
+    override = os.environ.get("STINTLOCK_DATA_DIR")
     if override:
         return Path(override).expanduser().resolve()
 
     if sys.platform == "win32":
         local_app_data = os.environ.get("LOCALAPPDATA")
         if local_app_data:
-            return (Path(local_app_data) / "AgentCheckpoint").resolve()
-        return (Path.home() / "AppData" / "Local" / "AgentCheckpoint").resolve()
+            return (Path(local_app_data) / "StintLock").resolve()
+        return (Path.home() / "AppData" / "Local" / "StintLock").resolve()
 
     xdg_data = os.environ.get("XDG_DATA_HOME")
     if xdg_data:
-        return (Path(xdg_data) / "agentcheckpoint").resolve()
-    return (Path.home() / ".local" / "share" / "agentcheckpoint").resolve()
+        return (Path(xdg_data) / "stintlock").resolve()
+    return (Path.home() / ".local" / "share" / "stintlock").resolve()
 
 
 def local_config_path(repo_root: Path) -> Path:
     """Return the trusted per-repository local config path."""
-    return repo_root / ".agentcheckpoint" / "config.toml"
+    return repo_root / ".stintlock" / "config.toml"
 
 
-def load_config(
-    repo_root: Path | None = None, config_path: Path | None = None
-) -> AgentCheckpointConfig:
-    """Load configuration from an explicit path or `.agentcheckpoint/config.toml`."""
+def load_config(repo_root: Path | None = None, config_path: Path | None = None) -> StintLockConfig:
+    """Load configuration from an explicit path or `.stintlock/config.toml`."""
     target = config_path
     if target is None and repo_root is not None:
         candidate = local_config_path(repo_root)
@@ -136,16 +134,16 @@ def load_config(
             target = candidate
 
     if target is None or not target.exists():
-        return AgentCheckpointConfig()
+        return StintLockConfig()
 
     raw_bytes = target.read_bytes()
     data = tomllib.loads(raw_bytes.decode("utf-8"))
-    return AgentCheckpointConfig.model_validate(data)
+    return StintLockConfig.model_validate(data)
 
 
 def resolve_database_path(
     repo_root: Path | None = None,
-    config: AgentCheckpointConfig | None = None,
+    config: StintLockConfig | None = None,
     db_override: Path | None = None,
 ) -> Path:
     """Determine the SQLite database file path without touching tracked repository files."""
@@ -154,5 +152,5 @@ def resolve_database_path(
 
     cfg = config or load_config(repo_root)
     if cfg.storage.mode == "local_dir" and repo_root is not None:
-        return (repo_root / ".agentcheckpoint" / "checkpoints.db").resolve()
+        return (repo_root / ".stintlock" / "checkpoints.db").resolve()
     return (default_user_data_dir() / "checkpoints.db").resolve()

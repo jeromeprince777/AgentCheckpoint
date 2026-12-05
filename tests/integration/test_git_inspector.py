@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from agentcheckpoint.git.inspector import (
+from stintlock.git.inspector import (
     GitInspectionError,
     inspect_repository,
     sanitize_remote_url,

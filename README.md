@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" alt="AgentCheckpoint — Local-first, Git-backed handoff & verification checkpoints for AI coding agents" width="100%" />
+<img src="docs/assets/hero.svg" alt="StintLock — Local-first, Git-backed handoff & verification checkpoints for AI coding agents" width="100%" />
 
 <p align="center">
-  <a href="https://github.com/jeromeprince777/AgentCheckpoint/actions/workflows/ci.yml"><img src="https://github.com/jeromeprince777/AgentCheckpoint/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/jeromeprince777/AgentCheckpoint/actions/workflows/security.yml"><img src="https://github.com/jeromeprince777/AgentCheckpoint/actions/workflows/security.yml/badge.svg" alt="Security" /></a>
-  <a href="https://github.com/jeromeprince777/AgentCheckpoint/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-38bdf8.svg" alt="Release v0.1.0" /></a>
+  <a href="https://github.com/jeromeprince777/StintLock/actions/workflows/ci.yml"><img src="https://github.com/jeromeprince777/StintLock/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/jeromeprince777/StintLock/actions/workflows/security.yml"><img src="https://github.com/jeromeprince777/StintLock/actions/workflows/security.yml/badge.svg" alt="Security" /></a>
+  <a href="https://github.com/jeromeprince777/StintLock/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-38bdf8.svg" alt="Release v0.1.0" /></a>
   <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-34d399.svg" alt="Python 3.11 | 3.12 | 3.13" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a78bfa.svg" alt="MIT License" /></a>
 </p>
@@ -21,32 +21,32 @@ Supports workflows across **Antigravity**, **Claude Code**, **Codex**, **Gemini 
 ## Live Animated Terminal Demo
 
 <div align="center">
-  <img src="docs/assets/demo.gif" alt="AgentCheckpoint live animated terminal demo" width="845" />
+  <img src="docs/assets/demo.gif" alt="StintLock live animated terminal demo" width="845" />
 </div>
 
 ---
 
 ## Verified CLI Output Screenshot
 
-Captured directly from a local end-to-end run (`agentcheckpoint status`, clean `verify`, post-edit drift detection, and read-only `resume`):
+Captured directly from a local end-to-end run (`stintlock status`, clean `verify`, post-edit drift detection, and read-only `resume`):
 
 <div align="center">
-  <img src="docs/assets/cli-workflow-screenshot.png" alt="AgentCheckpoint verified CLI workflow screenshot" width="845" />
+  <img src="docs/assets/cli-workflow-screenshot.png" alt="StintLock verified CLI workflow screenshot" width="845" />
 </div>
 
 ---
 
-## Why AgentCheckpoint?
+## Why StintLock?
 
 Existing cross-agent handoff tools typically convert raw chat transcripts or generate unverified Markdown summaries—propagating hallucinated *"all tests pass"* claims, stale context after files change, and potential secret leakage. See [docs/competitive-analysis.md](docs/competitive-analysis.md) for a full comparison against CatchUp, Agent Relay, Catalyst, and Baton.
 
-| Guarantee | How AgentCheckpoint Enforces It |
+| Guarantee | How StintLock Enforces It |
 |---|---|
 | **Observed vs. Claimed Separation** | Every field carries an explicit `EvidenceStatus` (`observed`, `agent_reported`, `unverified`, `stale`). Agent claims can never masquerade as `observed`. |
 | **Git-Backed Fingerprinting** | Machine-readable `git -c core.quotePath=false status --porcelain=v2 --branch -z` + SHA-256 hashes across `HEAD`, index, unstaged changes, and untracked files. |
 | **Stale Evidence & Drift Guard** | Emits `VERIFIED_STATE_MATCH`, `WORKING_TREE_CHANGED`, `BRANCH_CHANGED`, `HEAD_CHANGED`, `REPOSITORY_MISMATCH`, `CHECKPOINT_CORRUPTED`, and `INCOMPLETE_EVIDENCE`. |
 | **Untrusted Data Boundary** | Checkpoints are portable data artifacts, never executable scripts. `verify` and `resume` never overwrite files, alter Git history, or run embedded commands. |
-| **Privacy-First Local Storage** | Stores immutable records in local SQLite (`user_data` or gitignored `.agentcheckpoint/`), excludes `.env*`/keys, and redacts credentials on output. |
+| **Privacy-First Local Storage** | Stores immutable records in local SQLite (`user_data` or gitignored `.stintlock/`), excludes `.env*`/keys, and redacts credentials on output. |
 
 ---
 
@@ -56,25 +56,25 @@ Existing cross-agent handoff tools typically convert raw chat transcripts or gen
 
 ```bash
 # Run or install from source
-git clone https://github.com/jeromeprince777/AgentCheckpoint.git
-cd AgentCheckpoint
+git clone https://github.com/jeromeprince777/StintLock.git
+cd StintLock
 uv sync --locked
-uv run agentcheckpoint --version
+uv run stintlock --version
 ```
 
-*(Once published on PyPI, install globally with `uv tool install agentcheckpoint`.)*
+*(Once published on PyPI, install globally with `uv tool install stintlock`.)*
 
 ### Workflow
 
 ```bash
 # 1. Initialize local config and storage for a Git repository
-agentcheckpoint init
+stintlock init
 
 # 2. Inspect observed Git state without modifying anything
-agentcheckpoint status
+stintlock status
 
-# 3. Save an immutable checkpoint (opt-in verification runs only commands in .agentcheckpoint/config.toml)
-agentcheckpoint save \
+# 3. Save an immutable checkpoint (opt-in verification runs only commands in .stintlock/config.toml)
+stintlock save \
   --task "Implement token validator and expiry checks" \
   --agent claude-code \
   --done "Implemented validate()" \
@@ -86,15 +86,15 @@ agentcheckpoint save \
   --verify
 
 # 4. Verify repository state before the receiving agent continues
-agentcheckpoint verify CHECKPOINT_ID
+stintlock verify CHECKPOINT_ID
 
 # 5. Generate a read-only 12-section handoff formatted for the target agent
-agentcheckpoint resume CHECKPOINT_ID --template codex
+stintlock resume CHECKPOINT_ID --template codex
 
 # 6. Export portable Markdown/JSON, diff checkpoints, or run the synthetic offline demo
-agentcheckpoint diff CHECKPOINT_A CHECKPOINT_B
-agentcheckpoint export CHECKPOINT_ID --format markdown
-agentcheckpoint demo
+stintlock diff CHECKPOINT_A CHECKPOINT_B
+stintlock export CHECKPOINT_ID --format markdown
+stintlock demo
 ```
 
 <details>
@@ -154,10 +154,10 @@ Start the local `stdio` MCP server (`mcp>=2.0.0`, no network listener):
 
 ```bash
 # Read-only inspection tools only (recommended default)
-agentcheckpoint mcp --workspace /path/to/repo
+stintlock mcp --workspace /path/to/repo
 
 # Explicitly opt in to local checkpoint creation
-agentcheckpoint mcp --workspace /path/to/repo --allow-write
+stintlock mcp --workspace /path/to/repo --allow-write
 ```
 
 Exposed tools: `repository_status`, `checkpoint_list`, `checkpoint_get`, `checkpoint_verify`, `checkpoint_compare`, `checkpoint_export`, and opt-in `checkpoint_save`. See [docs/mcp-integration.md](docs/mcp-integration.md) for security boundaries and client configuration examples.
@@ -192,9 +192,9 @@ Exposed tools: `repository_status`, `checkpoint_list`, `checkpoint_get`, `checkp
 
 ## Good First Issues
 
-- Add configurable custom redaction regexes in `.agentcheckpoint/config.toml`.
+- Add configurable custom redaction regexes in `.stintlock/config.toml`.
 - Add optional `tiktoken` byte/token estimation behind an optional extra.
-- Add interactive Textual TUI checkpoint browser (`agentcheckpoint browse`).
+- Add interactive Textual TUI checkpoint browser (`stintlock browse`).
 
 ## License
 

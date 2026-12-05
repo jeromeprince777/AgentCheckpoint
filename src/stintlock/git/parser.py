@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from agentcheckpoint.models import FileEntry
+from stintlock.models import FileEntry
 
 
 @dataclass

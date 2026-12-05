@@ -9,8 +9,8 @@ from pathlib import Path
 import pytest
 from mcp.types import CallToolResult
 
-from agentcheckpoint.core.checkpoint import capture_checkpoint
-from agentcheckpoint.mcp_server import (
+from stintlock.core.checkpoint import capture_checkpoint
+from stintlock.mcp_server import (
     WorkspaceSecurityError,
     create_mcp_server,
     resolve_authorized_workspace,

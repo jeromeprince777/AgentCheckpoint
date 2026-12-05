@@ -5,22 +5,22 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from agentcheckpoint.config import (
+from stintlock.config import (
     DEFAULT_CONFIG_TEMPLATE,
     load_config,
     local_config_path,
     resolve_database_path,
 )
-from agentcheckpoint.core.verification import run_verification_suite
-from agentcheckpoint.git.inspector import inspect_repository, resolve_repo_root
-from agentcheckpoint.models import (
+from stintlock.core.verification import run_verification_suite
+from stintlock.git.inspector import inspect_repository, resolve_repo_root
+from stintlock.models import (
     AgentReportedState,
     Checkpoint,
     ClaimItem,
     EvidenceStatus,
     VerificationEvidence,
 )
-from agentcheckpoint.storage.repository import CheckpointStore
+from stintlock.storage.repository import CheckpointStore
 
 
 @dataclass(frozen=True)
@@ -41,10 +41,10 @@ def init_repository_storage(
 ) -> InitResult:
     """Initialize local checkpoint config, gitignore guard, and SQLite database."""
     repo_root = resolve_repo_root(workspace)
-    local_dir = repo_root / ".agentcheckpoint"
+    local_dir = repo_root / ".stintlock"
     local_dir.mkdir(parents=True, exist_ok=True)
 
-    # Ensure `.agentcheckpoint` artifacts are never accidentally committed.
+    # Ensure `.stintlock` artifacts are never accidentally committed.
     local_gitignore = local_dir / ".gitignore"
     if not local_gitignore.exists():
         local_gitignore.write_text("*\n", encoding="utf-8")

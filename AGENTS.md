@@ -1,8 +1,8 @@
-# AGENTS.md — AgentCheckpoint Contributor & Agent Guide
+# AGENTS.md — StintLock Contributor & Agent Guide
 
 ## Mission
 
-AgentCheckpoint is a local-first, Git-aware checkpoint and handoff system for transferring unfinished software engineering tasks between AI coding agents without trusting unverified claims.
+StintLock is a local-first, Git-aware checkpoint and handoff system for transferring unfinished software engineering tasks between AI coding agents without trusting unverified claims.
 
 ## Non-Negotiable Engineering Rules
 
@@ -20,6 +20,6 @@ uv sync --locked
 uv run ruff check .
 uv run ruff format --check .
 uv run pyright
-uv run pytest --cov=agentcheckpoint
+uv run pytest --cov=stintlock
 uv build
 ```

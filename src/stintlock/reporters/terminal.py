@@ -6,10 +6,10 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
-from agentcheckpoint.context.builder import HandoffContext
-from agentcheckpoint.core.drift import CheckpointDiff
-from agentcheckpoint.models import Checkpoint, GitStateSnapshot, VerificationReport
-from agentcheckpoint.storage.repository import CheckpointSummary
+from stintlock.context.builder import HandoffContext
+from stintlock.core.drift import CheckpointDiff
+from stintlock.models import Checkpoint, GitStateSnapshot, VerificationReport
+from stintlock.storage.repository import CheckpointSummary
 
 
 def render_git_status_terminal(console: Console, snap: GitStateSnapshot) -> None:

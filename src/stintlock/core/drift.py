@@ -7,9 +7,9 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from agentcheckpoint.core.integrity import verify_checkpoint_integrity
-from agentcheckpoint.git.inspector import GitInspectionError, inspect_repository
-from agentcheckpoint.models import (
+from stintlock.core.integrity import verify_checkpoint_integrity
+from stintlock.git.inspector import GitInspectionError, inspect_repository
+from stintlock.models import (
     Checkpoint,
     DriftFinding,
     DriftStatus,

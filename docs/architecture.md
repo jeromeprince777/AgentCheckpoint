@@ -1,4 +1,4 @@
-# AgentCheckpoint Architecture
+# StintLock Architecture
 
 ## Design Goals
 

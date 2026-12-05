@@ -39,8 +39,8 @@ coverage.xml
 .mypy_cache/
 .pyright/
 
-# AgentCheckpoint local runtime state (never commit checkpoint DBs/reports)
-.agentcheckpoint/
+# StintLock local runtime state (never commit checkpoint DBs/reports)
+.stintlock/
 *.checkpoint.json
 *.sqlite
 *.sqlite3

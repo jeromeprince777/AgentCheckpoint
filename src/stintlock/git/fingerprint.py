@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 
-from agentcheckpoint.models import FileEntry
+from stintlock.models import FileEntry
 
 MAX_HASHABLE_FILE_BYTES = 10 * 1024 * 1024  # 10 MiB
 
@@ -46,7 +46,7 @@ def sensitive_exclusion_reason(rel_path: str) -> str | None:
         return "sensitive_file"
     if any(name.endswith(suffix) for suffix in SENSITIVE_SUFFIXES):
         return "sensitive_file"
-    if ".agentcheckpoint" in posix.parts:
+    if ".stintlock" in posix.parts:
         return "checkpoint_storage"
     return None
 

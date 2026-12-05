@@ -10,15 +10,15 @@ from pathlib import Path
 
 import pytest
 
-from agentcheckpoint.core.checkpoint import capture_checkpoint, init_repository_storage
-from agentcheckpoint.core.drift import verify_checkpoint_against_workspace
-from agentcheckpoint.models import DriftStatus, VerificationOutcome
-from agentcheckpoint.storage.database import (
+from stintlock.core.checkpoint import capture_checkpoint, init_repository_storage
+from stintlock.core.drift import verify_checkpoint_against_workspace
+from stintlock.models import DriftStatus, VerificationOutcome
+from stintlock.storage.database import (
     CheckpointAlreadyExistsError,
     CheckpointNotFoundError,
     StorageCorruptionError,
 )
-from agentcheckpoint.storage.repository import CheckpointStore
+from stintlock.storage.repository import CheckpointStore
 
 
 def _git(repo: Path, *args: str) -> str:
@@ -51,7 +51,7 @@ def test_init_capture_list_export_import_and_delete(tmp_path: Path) -> None:
 
     init_res = init_repository_storage(repo, db_override=db_path)
     assert init_res.created_config is True
-    assert (repo / ".agentcheckpoint" / ".gitignore").read_text(encoding="utf-8") == "*\n"
+    assert (repo / ".stintlock" / ".gitignore").read_text(encoding="utf-8") == "*\n"
 
     # Add an approved verification command to local config
     init_res.config_path.write_text(
