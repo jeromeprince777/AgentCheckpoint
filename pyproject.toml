@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentcheckpoint"
+version = "0.1.0"
+description = "Local-first, Git-aware checkpoint and handoff system for transferring unfinished engineering tasks between AI coding agents."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Jerome Prince" },
+]
+keywords = ["ai-agents", "checkpoint", "handoff", "git", "mcp", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = [
+    "mcp>=1.0.0",
+    "pydantic>=2.9.0",
+    "rich>=13.9.0",
+    "typer>=0.12.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/jeromeprince777/AgentCheckpoint"
+Repository = "https://github.com/jeromeprince777/AgentCheckpoint"
+Issues = "https://github.com/jeromeprince777/AgentCheckpoint/issues"
+
+[project.scripts]
+agentcheckpoint = "agentcheckpoint.cli:main"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.0.0",
+    "pyright>=1.1.390",
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentcheckpoint"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "RUF"]
+ignore = ["S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106", "S108"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+include = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.coverage.run]
+source = ["agentcheckpoint"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
