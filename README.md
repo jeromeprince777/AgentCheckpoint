@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/jeromeprince777/StintLock/actions/workflows/ci.yml"><img src="https://github.com/jeromeprince777/StintLock/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/jeromeprince777/StintLock/actions/workflows/security.yml"><img src="https://github.com/jeromeprince777/StintLock/actions/workflows/security.yml/badge.svg" alt="Security" /></a>
+  <a href="https://pypi.org/project/stintlock/"><img src="https://img.shields.io/pypi/v/stintlock?color=38bdf8&amp;label=pypi" alt="PyPI" /></a>
   <a href="https://github.com/jeromeprince777/StintLock/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-38bdf8.svg" alt="Release v0.1.0" /></a>
   <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-34d399.svg" alt="Python 3.11 | 3.12 | 3.13" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a78bfa.svg" alt="MIT License" /></a>
@@ -54,15 +55,31 @@ Existing cross-agent handoff tools typically convert raw chat transcripts or gen
 
 ### Installation
 
+Install globally from [PyPI](https://pypi.org/project/stintlock/):
+
 ```bash
-# Run or install from source
+# Install the CLI & MCP server globally with uv
+uv tool install stintlock
+
+# Or run the offline synthetic demo immediately without installing globally
+uv tool run stintlock demo
+```
+
+<details>
+<summary>Install with pip or from source</summary>
+
+```bash
+# With pip
+pip install stintlock
+
+# Or run from source
 git clone https://github.com/jeromeprince777/StintLock.git
 cd StintLock
 uv sync --locked
 uv run stintlock --version
 ```
 
-*(Once published on PyPI, install globally with `uv tool install stintlock`.)*
+</details>
 
 ### Workflow
 
