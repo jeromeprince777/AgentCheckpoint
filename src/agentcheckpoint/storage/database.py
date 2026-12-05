@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import sqlite3
+import threading
+import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
+
+_INIT_LOCK = threading.Lock()
 
 
 class StorageError(RuntimeError):
@@ -67,20 +71,32 @@ class CheckpointDatabase:
     def initialize(self) -> None:
         """Create parent directories, configure SQLite pragmas, and apply migrations."""
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            with self.connect() as conn:
-                conn.execute("PRAGMA journal_mode=WAL;")
-                conn.execute("PRAGMA synchronous=NORMAL;")
-                check_row = conn.execute("PRAGMA quick_check;").fetchone()
-                if check_row is None or check_row[0] != "ok":
+        with _INIT_LOCK:
+            for attempt in range(5):
+                try:
+                    with self.connect() as conn:
+                        mode_row = conn.execute("PRAGMA journal_mode;").fetchone()
+                        if mode_row is None or str(mode_row[0]).lower() != "wal":
+                            conn.execute("PRAGMA journal_mode=WAL;")
+                        conn.execute("PRAGMA synchronous=NORMAL;")
+                        check_row = conn.execute("PRAGMA quick_check;").fetchone()
+                        if check_row is None or check_row[0] != "ok":
+                            raise StorageCorruptionError(
+                                f"SQLite quick_check failed for {self.db_path}: {check_row!r}"
+                            )
+                        self._apply_migrations(conn)
+                    return
+                except sqlite3.OperationalError as exc:
+                    if "locked" in str(exc).lower() and attempt < 4:
+                        time.sleep(0.05 * (attempt + 1))
+                        continue
                     raise StorageCorruptionError(
-                        f"SQLite quick_check failed for {self.db_path}: {check_row!r}"
-                    )
-                self._apply_migrations(conn)
-        except sqlite3.DatabaseError as exc:
-            raise StorageCorruptionError(
-                f"Database file is invalid or corrupted ({self.db_path}): {exc}"
-            ) from exc
+                        f"Database file is invalid or corrupted ({self.db_path}): {exc}"
+                    ) from exc
+                except sqlite3.DatabaseError as exc:
+                    raise StorageCorruptionError(
+                        f"Database file is invalid or corrupted ({self.db_path}): {exc}"
+                    ) from exc
 
     @contextmanager
     def connect(self) -> Iterator[sqlite3.Connection]:
